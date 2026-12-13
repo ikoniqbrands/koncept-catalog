@@ -179,12 +179,39 @@
     {
       "id": "dataset-generator",
       "name": "Dataset Generator",
-      "description": "Próximamente.",
+      "description": "Genera 30 fotos variadas de un personaje a partir de su cara y su cuerpo, con descripción lista para entrenar un LoRA.",
       "tag": "Dataset",
       "nodes": [],
-      "models": [],
-      "workflows": [],
-      "badge": "PRÓXIMO"
+      "models": [
+        {
+          "name": "Qwen Image 2.1 Turbo (INT8)",
+          "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors",
+          "folder": "diffusion_models",
+          "filename": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+          "size_hint": 7260000000
+        },
+        {
+          "name": "Text encoder Qwen3-VL 8B (INT8)",
+          "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+          "folder": "text_encoders",
+          "filename": "qwen3vl_8b_int8_convrot.safetensors",
+          "size_hint": 9350000000
+        },
+        {
+          "name": "VAE Qwen Image 2.1",
+          "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors",
+          "folder": "vae",
+          "filename": "qwen_image_2.1_vae_bf16.safetensors",
+          "size_hint": 676000000
+        }
+      ],
+      "workflows": [
+        {
+          "url": "https://raw.githubusercontent.com/ikoniqbrands/koncept-catalog/main/workflows/Koncept-Workflow-Dataset-Generator-v1.0.json",
+          "filename": "Koncept-Workflow-Dataset-Generator-v1.0.json"
+        }
+      ],
+      "badge": "NUEVO"
     }
   ],
   "updated": "2026-12-12"
