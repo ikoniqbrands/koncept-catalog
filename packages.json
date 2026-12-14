@@ -49,6 +49,12 @@
           "size_hint": 375000000
         },
         {
+          "name": "LoRA Koncept UltraReality V1",
+          "url": "https://huggingface.co/MrIkoniq/koncept/resolve/main/Koncept_UltraReality_V1.safetensors",
+          "folder": "loras",
+          "filename": "Koncept_UltraReality_V1.safetensors"
+        },
+        {
           "name": "LoRA AltGirl V2",
           "url": "https://huggingface.co/MrIkoniq/koncept/resolve/main/Krea-2%20AltGirl%20V2-000030.safetensors",
           "folder": "loras",
@@ -128,6 +134,12 @@
           "folder": "sams",
           "filename": "sam_vit_b_01ec64.pth",
           "size_hint": 375000000
+        },
+        {
+          "name": "LoRA Koncept UltraReality V1",
+          "url": "https://huggingface.co/MrIkoniq/koncept/resolve/main/Koncept_UltraReality_V1.safetensors",
+          "folder": "loras",
+          "filename": "Koncept_UltraReality_V1.safetensors"
         },
         {
           "name": "LoRA Snofs",
