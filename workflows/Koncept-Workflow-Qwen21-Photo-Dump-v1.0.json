@@ -1,0 +1,2940 @@
+{
+ "id": "8b2bea5c-223b-4546-86e5-3cbd6291c888",
+ "revision": 0,
+ "last_node_id": 40,
+ "last_link_id": 72,
+ "nodes": [
+  {
+   "type": "MarkdownNote",
+   "flags": {},
+   "properties": {},
+   "inputs": [],
+   "outputs": [],
+   "widgets_values": [
+    "## CÓMO USAR · Photo Dump · v1.0\n\n**Qué hace:** subes **una foto** de tu personaje y te regresa **4 fotos nuevas del mismo momento**: otra pose, otra expresión, otro ángulo y un momento natural. Listas para un carrusel.\n\n**1 · Sube tu foto** (grupo 01). Funciona mejor con una foto realista de tu personaje, por ejemplo una que sacaste con tu workflow de Imagen.\n\n**2 · Dirección** (opcional). Escribe en español qué serie quieres. Ej: *\"que se ría en una y se vea de lado en otra\"*. Si la dejas como viene, la IA decide.\n\n**3 · Dale Run.** La primera vez tarda más porque carga los modelos. La IA lee tu foto y escribe las 4 variantes (las ves en **LAS 4 VARIANTES**). Después hace las 4 fotos.\n\n**4 · Tus 4 fotos** salen en el grupo 04 y se guardan solas, **cada una en su archivo**.\n\n---\n\n**¿Una foto no te gustó?** En el grupo 03 cada foto tiene su **semilla**. Pon en *fixed* las que sí te gustaron y en *randomize* la que quieres rehacer. Dale Run y solo se rehace esa.\n\n**¿No te gustaron las 4 ideas?** En el grupo 01 pon **IDEAS** en *randomize*, dale Run y luego regrésalo a *fixed*.\n\n**¿Las poses salen muy parecidas?** En la dirección escribe *\"poses muy distintas, una de cuerpo completo y una de lado\"*.\n\n**No toques** la caja gris de instrucciones.\n\n**Si ves nodos en rojo:** actualiza ComfyUI desde el Manager (Update ComfyUI) y reinicia."
+   ],
+   "widgets_values_named": {
+    "text": "## CÓMO USAR · Photo Dump · v1.0\n\n**Qué hace:** subes **una foto** de tu personaje y te regresa **4 fotos nuevas del mismo momento**: otra pose, otra expresión, otro ángulo y un momento natural. Listas para un carrusel.\n\n**1 · Sube tu foto** (grupo 01). Funciona mejor con una foto realista de tu personaje, por ejemplo una que sacaste con tu workflow de Imagen.\n\n**2 · Dirección** (opcional). Escribe en español qué serie quieres. Ej: *\"que se ría en una y se vea de lado en otra\"*. Si la dejas como viene, la IA decide.\n\n**3 · Dale Run.** La primera vez tarda más porque carga los modelos. La IA lee tu foto y escribe las 4 variantes (las ves en **LAS 4 VARIANTES**). Después hace las 4 fotos.\n\n**4 · Tus 4 fotos** salen en el grupo 04 y se guardan solas, **cada una en su archivo**.\n\n---\n\n**¿Una foto no te gustó?** En el grupo 03 cada foto tiene su **semilla**. Pon en *fixed* las que sí te gustaron y en *randomize* la que quieres rehacer. Dale Run y solo se rehace esa.\n\n**¿No te gustaron las 4 ideas?** En el grupo 01 pon **IDEAS** en *randomize*, dale Run y luego regrésalo a *fixed*.\n\n**¿Las poses salen muy parecidas?** En la dirección escribe *\"poses muy distintas, una de cuerpo completo y una de lado\"*.\n\n**No toques** la caja gris de instrucciones.\n\n**Si ves nodos en rojo:** actualiza ComfyUI desde el Manager (Update ComfyUI) y reinicia."
+   },
+   "id": 1,
+   "order": 1,
+   "pos": [
+    20,
+    60
+   ],
+   "size": [
+    540,
+    640
+   ],
+   "mode": 0,
+   "title": "CÓMO USAR"
+  },
+  {
+   "type": "MarkdownNote",
+   "flags": {},
+   "properties": {},
+   "inputs": [],
+   "outputs": [],
+   "widgets_values": [
+    "## ANTES DE EMPEZAR\n\nEste workflow **edita una foto que ya tienes**: no inventa un personaje nuevo. Primero crea tu foto base con el workflow de Imagen y luego súbela aquí.\n\nUsa **adultos y personajes ficticios** únicamente."
+   ],
+   "widgets_values_named": {
+    "text": "## ANTES DE EMPEZAR\n\nEste workflow **edita una foto que ya tienes**: no inventa un personaje nuevo. Primero crea tu foto base con el workflow de Imagen y luego súbela aquí.\n\nUsa **adultos y personajes ficticios** únicamente."
+   },
+   "id": 2,
+   "order": 2,
+   "pos": [
+    20,
+    730
+   ],
+   "size": [
+    540,
+    190
+   ],
+   "mode": 0,
+   "title": "AVISO"
+  },
+  {
+   "type": "LoadImage",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      5,
+      13,
+      28,
+      43,
+      58
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "example.png",
+    "upload": "image"
+   },
+   "id": 3,
+   "order": 3,
+   "pos": [
+    20,
+    960
+   ],
+   "size": [
+    540,
+    560
+   ],
+   "mode": 0,
+   "title": "TU FOTO (sube aquí la foto base)",
+   "color": "#233a2a",
+   "bgcolor": "#355a40"
+  },
+  {
+   "type": "PrimitiveStringMultiline",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "widgets_values": [
+    "Fotos casuales del mismo momento, como un photo dump de Instagram. Poses muy distintas entre sí."
+   ],
+   "widgets_values_named": {
+    "value": "Fotos casuales del mismo momento, como un photo dump de Instagram. Poses muy distintas entre sí."
+   },
+   "id": 4,
+   "order": 4,
+   "pos": [
+    20,
+    1560
+   ],
+   "size": [
+    540,
+    190
+   ],
+   "mode": 0,
+   "title": "¿QUÉ SERIE QUIERES? (opcional, en español)",
+   "color": "#3b2a4d",
+   "bgcolor": "#53396b"
+  },
+  {
+   "type": "PrimitiveInt",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "PrimitiveInt"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "widgets_values": [
+    101,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "value": 101,
+    "control_after_generate": "fixed"
+   },
+   "id": 5,
+   "order": 5,
+   "pos": [
+    20,
+    1790
+   ],
+   "size": [
+    540,
+    100
+   ],
+   "mode": 0,
+   "title": "IDEAS · ¿no te gustaron las 4? ponlo en randomize"
+  },
+  {
+   "type": "CLIPLoader",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "CLIPLoader",
+    "models": [
+     {
+      "name": "qwen3vl_8b_bf16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3vl_8b_bf16.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      4,
+      12,
+      27,
+      42,
+      57
+     ]
+    }
+   ],
+   "widgets_values": [
+    "qwen3vl_8b_bf16.safetensors",
+    "qwen_image",
+    "default"
+   ],
+   "widgets_values_named": {
+    "clip_name": "qwen3vl_8b_bf16.safetensors",
+    "type": "qwen_image",
+    "device": "default"
+   },
+   "id": 6,
+   "order": 6,
+   "pos": [
+    660,
+    60
+   ],
+   "size": [
+    460,
+    110
+   ],
+   "mode": 0,
+   "title": "TEXT ENCODER (lee tu foto y entiende el texto)"
+  },
+  {
+   "type": "PrimitiveStringMultiline",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "widgets_values": [
+    "You are a photo director for an Instagram photo-dump carousel. You receive ONE photo and you plan FOUR more shots of the SAME moment, as if the photographer pressed the shutter four more times within a few seconds.\n\nWHAT NEVER CHANGES in any of the four shots: the same person, the same face, hair, body, clothes and accessories, the same place, the same light and the same photographic look.\n\nWHAT MUST CHANGE: the changes must be BIG and obvious. A shot that looks like the original with a tiny tweak is a failure. Compared with the original photo, every shot must differ in at least three of these: torso direction, arm and hand position, head angle, gaze, expression, camera distance. No two shots may share the same arm position or the same head angle.\nGive each shot one main role:\n1. POSE - the body changes a lot: turn the torso to a three-quarter or side view, lean, shift the weight, move both arms. The free hand does something new (touches her hair, face or hat, rests on her hip, tucks into a pocket).\n2. EXPRESSION - a different head tilt, looking away or over the shoulder, a laugh, a smirk, eyes closed, a different mood.\n3. CAMERA - a clearly different framing: pull back to waist-up or full body, or shoot from higher, lower or from the side.\n4. CANDID - a natural in-between moment, mid-motion (walking, turning, laughing, adjusting an item of clothing she already wears).\n\nHOW THE PHOTO WAS TAKEN NEVER CHANGES. If it is a selfie, every shot is still a selfie, but the phone arm may bend, change side or extend, and the phone may be higher or lower. If it is a mirror selfie, keep the mirror and the phone. If someone else took it, keep an outside camera view.\n\nSAFETY AND LIMITS: keep every shot tasteful and non-explicit. Do not remove, open or swap clothing. Do not add people or new objects. If the user gives a direction, follow it in all four shots while keeping the four roles different.\n\nOUTPUT: write exactly four edit instructions for an image-editing model. Each one is ONE paragraph of 40 to 80 words, in English. Each one starts with: Use <image1> as the base image, and\nThen describe the change in concrete visual terms (body, hands, head, gaze, expression, camera). Each one ends with: Keep the same person, face, hair, clothing, location, lighting and photo style. Change only what is described.\n\nUse exactly this format and write nothing else, no titles, no markdown, no comments:\nPROMPT_1: ...\nPROMPT_2: ...\nPROMPT_3: ...\nPROMPT_4: ..."
+   ],
+   "widgets_values_named": {
+    "value": "You are a photo director for an Instagram photo-dump carousel. You receive ONE photo and you plan FOUR more shots of the SAME moment, as if the photographer pressed the shutter four more times within a few seconds.\n\nWHAT NEVER CHANGES in any of the four shots: the same person, the same face, hair, body, clothes and accessories, the same place, the same light and the same photographic look.\n\nWHAT MUST CHANGE: the changes must be BIG and obvious. A shot that looks like the original with a tiny tweak is a failure. Compared with the original photo, every shot must differ in at least three of these: torso direction, arm and hand position, head angle, gaze, expression, camera distance. No two shots may share the same arm position or the same head angle.\nGive each shot one main role:\n1. POSE - the body changes a lot: turn the torso to a three-quarter or side view, lean, shift the weight, move both arms. The free hand does something new (touches her hair, face or hat, rests on her hip, tucks into a pocket).\n2. EXPRESSION - a different head tilt, looking away or over the shoulder, a laugh, a smirk, eyes closed, a different mood.\n3. CAMERA - a clearly different framing: pull back to waist-up or full body, or shoot from higher, lower or from the side.\n4. CANDID - a natural in-between moment, mid-motion (walking, turning, laughing, adjusting an item of clothing she already wears).\n\nHOW THE PHOTO WAS TAKEN NEVER CHANGES. If it is a selfie, every shot is still a selfie, but the phone arm may bend, change side or extend, and the phone may be higher or lower. If it is a mirror selfie, keep the mirror and the phone. If someone else took it, keep an outside camera view.\n\nSAFETY AND LIMITS: keep every shot tasteful and non-explicit. Do not remove, open or swap clothing. Do not add people or new objects. If the user gives a direction, follow it in all four shots while keeping the four roles different.\n\nOUTPUT: write exactly four edit instructions for an image-editing model. Each one is ONE paragraph of 40 to 80 words, in English. Each one starts with: Use <image1> as the base image, and\nThen describe the change in concrete visual terms (body, hands, head, gaze, expression, camera). Each one ends with: Keep the same person, face, hair, clothing, location, lighting and photo style. Change only what is described.\n\nUse exactly this format and write nothing else, no titles, no markdown, no comments:\nPROMPT_1: ...\nPROMPT_2: ...\nPROMPT_3: ...\nPROMPT_4: ..."
+   },
+   "id": 7,
+   "order": 7,
+   "pos": [
+    660,
+    230
+   ],
+   "size": [
+    460,
+    620
+   ],
+   "mode": 0,
+   "title": "INSTRUCCIONES PARA LA IA (no tocar)",
+   "color": "#2a363b",
+   "bgcolor": "#3f5159"
+  },
+  {
+   "type": "StringConcatenate",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "StringConcatenate"
+   },
+   "inputs": [
+    {
+     "name": "string_a",
+     "type": "STRING",
+     "widget": {
+      "name": "string_a"
+     },
+     "link": null
+    },
+    {
+     "name": "string_b",
+     "type": "STRING",
+     "widget": {
+      "name": "string_b"
+     },
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "widgets_values": [
+    "Look at the photo and write the four edit instructions. Extra direction from the user (may be empty, may be in Spanish): ",
+    "",
+    ""
+   ],
+   "widgets_values_named": {
+    "string_a": "Look at the photo and write the four edit instructions. Extra direction from the user (may be empty, may be in Spanish): ",
+    "string_b": "",
+    "delimiter": ""
+   },
+   "id": 8,
+   "order": 8,
+   "pos": [
+    660,
+    900
+   ],
+   "size": [
+    460,
+    190
+   ],
+   "mode": 0,
+   "title": "MENSAJE PARA LA IA (no tocar)",
+   "color": "#2a363b",
+   "bgcolor": "#3f5159"
+  },
+  {
+   "id": 9,
+   "type": "TextGenerateV2",
+   "pos": [
+    1180,
+    60
+   ],
+   "size": [
+    420,
+    590
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "TextGenerateV2"
+   },
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 4
+    },
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "prompt"
+     },
+     "link": 2
+    },
+    {
+     "name": "sampling_mode.seed",
+     "type": "INT",
+     "widget": {
+      "name": "sampling_mode.seed"
+     },
+     "link": 3
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "images.image1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 5
+    },
+    {
+     "name": "images.image2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "name": "videos",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "videos.video1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "name": "audios",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "audios.audio1",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": null
+    },
+    {
+     "name": "system_prompt",
+     "shape": 7,
+     "type": "STRING",
+     "link": 6
+    },
+    {
+     "name": "model_state",
+     "shape": 7,
+     "type": "MODEL_STATE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "generated_text",
+     "type": "STRING",
+     "links": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "name": "thinking",
+     "type": "STRING",
+     "links": []
+    },
+    {
+     "name": "model_state",
+     "type": "MODEL_STATE",
+     "links": []
+    }
+   ],
+   "widgets_values": [
+    "",
+    1024,
+    "on",
+    0.75,
+    40,
+    0.9,
+    0.05,
+    1.05,
+    0,
+    101,
+    false,
+    true,
+    "auto"
+   ],
+   "widgets_values_named": {
+    "prompt": "",
+    "max_length": 1024,
+    "sampling_mode": "on",
+    "sampling_mode.temperature": 0.75,
+    "sampling_mode.top_k": 40,
+    "sampling_mode.top_p": 0.9,
+    "sampling_mode.min_p": 0.05,
+    "sampling_mode.repetition_penalty": 1.05,
+    "sampling_mode.presence_penalty": 0,
+    "sampling_mode.seed": 101,
+    "thinking": false,
+    "use_default_template": true,
+    "mtp": "auto"
+   },
+   "title": "LA IA LEE TU FOTO Y ESCRIBE 4 VARIANTES"
+  },
+  {
+   "type": "PreviewAny",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "PreviewAny"
+   },
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "widgets_values": [],
+   "widgets_values_named": {},
+   "id": 10,
+   "order": 10,
+   "pos": [
+    1180,
+    700
+   ],
+   "size": [
+    420,
+    480
+   ],
+   "mode": 0,
+   "title": "LAS 4 VARIANTES (así las entiende la IA)"
+  },
+  {
+   "type": "RegexExtract",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "RegexExtract"
+   },
+   "inputs": [
+    {
+     "name": "string",
+     "type": "STRING",
+     "widget": {
+      "name": "string"
+     },
+     "link": 8
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      15
+     ]
+    }
+   ],
+   "widgets_values": [
+    "",
+    "PROMPT_1[\\s:*#>_-]*(.*?)(?=[\\s*#>_-]*PROMPT_2)",
+    "First Group",
+    false,
+    false,
+    true,
+    1
+   ],
+   "widgets_values_named": {
+    "string": "",
+    "regex_pattern": "PROMPT_1[\\s:*#>_-]*(.*?)(?=[\\s*#>_-]*PROMPT_2)",
+    "mode": "First Group",
+    "case_insensitive": false,
+    "multiline": false,
+    "dotall": true,
+    "group_index": 1
+   },
+   "id": 11,
+   "order": 11,
+   "pos": [
+    660,
+    1220
+   ],
+   "size": [
+    225,
+    240
+   ],
+   "mode": 0,
+   "title": "VARIANTE 1"
+  },
+  {
+   "type": "RegexExtract",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "RegexExtract"
+   },
+   "inputs": [
+    {
+     "name": "string",
+     "type": "STRING",
+     "widget": {
+      "name": "string"
+     },
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      30
+     ]
+    }
+   ],
+   "widgets_values": [
+    "",
+    "PROMPT_2[\\s:*#>_-]*(.*?)(?=[\\s*#>_-]*PROMPT_3)",
+    "First Group",
+    false,
+    false,
+    true,
+    1
+   ],
+   "widgets_values_named": {
+    "string": "",
+    "regex_pattern": "PROMPT_2[\\s:*#>_-]*(.*?)(?=[\\s*#>_-]*PROMPT_3)",
+    "mode": "First Group",
+    "case_insensitive": false,
+    "multiline": false,
+    "dotall": true,
+    "group_index": 1
+   },
+   "id": 12,
+   "order": 12,
+   "pos": [
+    895,
+    1220
+   ],
+   "size": [
+    225,
+    240
+   ],
+   "mode": 0,
+   "title": "VARIANTE 2"
+  },
+  {
+   "type": "RegexExtract",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "RegexExtract"
+   },
+   "inputs": [
+    {
+     "name": "string",
+     "type": "STRING",
+     "widget": {
+      "name": "string"
+     },
+     "link": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      45
+     ]
+    }
+   ],
+   "widgets_values": [
+    "",
+    "PROMPT_3[\\s:*#>_-]*(.*?)(?=[\\s*#>_-]*PROMPT_4)",
+    "First Group",
+    false,
+    false,
+    true,
+    1
+   ],
+   "widgets_values_named": {
+    "string": "",
+    "regex_pattern": "PROMPT_3[\\s:*#>_-]*(.*?)(?=[\\s*#>_-]*PROMPT_4)",
+    "mode": "First Group",
+    "case_insensitive": false,
+    "multiline": false,
+    "dotall": true,
+    "group_index": 1
+   },
+   "id": 13,
+   "order": 13,
+   "pos": [
+    1130,
+    1220
+   ],
+   "size": [
+    225,
+    240
+   ],
+   "mode": 0,
+   "title": "VARIANTE 3"
+  },
+  {
+   "type": "RegexExtract",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "RegexExtract"
+   },
+   "inputs": [
+    {
+     "name": "string",
+     "type": "STRING",
+     "widget": {
+      "name": "string"
+     },
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      60
+     ]
+    }
+   ],
+   "widgets_values": [
+    "",
+    "PROMPT_4[\\s:*#>_-]*(.*?)\\s*\\Z",
+    "First Group",
+    false,
+    false,
+    true,
+    1
+   ],
+   "widgets_values_named": {
+    "string": "",
+    "regex_pattern": "PROMPT_4[\\s:*#>_-]*(.*?)\\s*\\Z",
+    "mode": "First Group",
+    "case_insensitive": false,
+    "multiline": false,
+    "dotall": true,
+    "group_index": 1
+   },
+   "id": 14,
+   "order": 14,
+   "pos": [
+    1365,
+    1220
+   ],
+   "size": [
+    225,
+    240
+   ],
+   "mode": 0,
+   "title": "VARIANTE 4"
+  },
+  {
+   "type": "UNETLoader",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "UNETLoader",
+    "models": [
+     {
+      "name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors",
+      "directory": "diffusion_models"
+     }
+    ]
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      16,
+      31,
+      46,
+      61
+     ]
+    }
+   ],
+   "widgets_values": [
+    "qwen_image_2.1_turbo_int8_convrot.safetensors",
+    "default"
+   ],
+   "widgets_values_named": {
+    "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+    "weight_dtype": "default"
+   },
+   "id": 15,
+   "order": 15,
+   "pos": [
+    1720,
+    60
+   ],
+   "size": [
+    470,
+    110
+   ],
+   "mode": 0,
+   "title": "MODELO DE EDICIÓN · Qwen Image 2.1 Turbo"
+  },
+  {
+   "type": "VAELoader",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "VAELoader",
+    "models": [
+     {
+      "name": "qwen_image_2.1_vae_bf16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors",
+      "directory": "vae"
+     }
+    ]
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      14,
+      25,
+      29,
+      40,
+      44,
+      55,
+      59,
+      70
+     ]
+    }
+   ],
+   "widgets_values": [
+    "qwen_image_2.1_vae_bf16.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+   },
+   "id": 16,
+   "order": 16,
+   "pos": [
+    1720,
+    210
+   ],
+   "size": [
+    470,
+    80
+   ],
+   "mode": 0,
+   "title": "VAE"
+  },
+  {
+   "type": "ManualSigmas",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "ManualSigmas"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "SIGMAS",
+     "type": "SIGMAS",
+     "links": [
+      22,
+      37,
+      52,
+      67
+     ]
+    }
+   ],
+   "widgets_values": [
+    "1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0"
+   ],
+   "widgets_values_named": {
+    "sigmas": "1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0"
+   },
+   "id": 17,
+   "order": 17,
+   "pos": [
+    1720,
+    330
+   ],
+   "size": [
+    470,
+    80
+   ],
+   "mode": 0,
+   "title": "PASOS (8 · no tocar)",
+   "color": "#2a363b",
+   "bgcolor": "#3f5159"
+  },
+  {
+   "type": "KSamplerSelect",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "KSamplerSelect"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "SAMPLER",
+     "type": "SAMPLER",
+     "links": [
+      21,
+      36,
+      51,
+      66
+     ]
+    }
+   ],
+   "widgets_values": [
+    "euler"
+   ],
+   "widgets_values_named": {
+    "sampler_name": "euler"
+   },
+   "id": 18,
+   "order": 18,
+   "pos": [
+    1720,
+    450
+   ],
+   "size": [
+    470,
+    80
+   ],
+   "mode": 0,
+   "title": "SAMPLER (euler · no tocar)",
+   "color": "#2a363b",
+   "bgcolor": "#3f5159"
+  },
+  {
+   "id": 19,
+   "type": "TextEncodeQwenImage21",
+   "pos": [
+    2250,
+    60
+   ],
+   "size": [
+    410,
+    330
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 12
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "localized_name": "image_1",
+     "name": "images.image_1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 13
+    },
+    {
+     "localized_name": "image_2",
+     "name": "images.image_2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "shape": 7,
+     "type": "VAE",
+     "link": 14
+    },
+    {
+     "localized_name": "prompt",
+     "name": "prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "prompt"
+     },
+     "link": 15
+    },
+    {
+     "localized_name": "negative_prompt",
+     "name": "negative_prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "negative_prompt"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "resolution",
+     "name": "resolution",
+     "type": "INT",
+     "widget": {
+      "name": "resolution"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      17
+     ]
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      18
+     ]
+    },
+    {
+     "localized_name": "latent",
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      23
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImage21"
+   },
+   "widgets_values": [
+    "",
+    "",
+    1280
+   ],
+   "widgets_values_named": {
+    "prompt": "",
+    "negative_prompt": "",
+    "resolution": 1280
+   },
+   "title": "FOTO 1 · EDITA TU FOTO"
+  },
+  {
+   "type": "CFGGuider",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "CFGGuider"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 16
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 17
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 18
+    }
+   ],
+   "outputs": [
+    {
+     "name": "GUIDER",
+     "type": "GUIDER",
+     "links": [
+      20
+     ]
+    }
+   ],
+   "widgets_values": [
+    1.0
+   ],
+   "widgets_values_named": {
+    "cfg": 1.0
+   },
+   "id": 20,
+   "order": 20,
+   "pos": [
+    2700,
+    60
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "mode": 0,
+   "title": "GUÍA 1 (cfg 1)"
+  },
+  {
+   "type": "RandomNoise",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "RandomNoise"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "NOISE",
+     "type": "NOISE",
+     "links": [
+      19
+     ]
+    }
+   ],
+   "widgets_values": [
+    7101,
+    "randomize"
+   ],
+   "widgets_values_named": {
+    "noise_seed": 7101,
+    "control_after_generate": "randomize"
+   },
+   "id": 21,
+   "order": 21,
+   "pos": [
+    2700,
+    200
+   ],
+   "size": [
+    280,
+    110
+   ],
+   "mode": 0,
+   "title": "SEMILLA FOTO 1 · randomize = rehacer · fixed = conservar"
+  },
+  {
+   "type": "SamplerCustomAdvanced",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "SamplerCustomAdvanced"
+   },
+   "inputs": [
+    {
+     "name": "noise",
+     "type": "NOISE",
+     "link": 19
+    },
+    {
+     "name": "guider",
+     "type": "GUIDER",
+     "link": 20
+    },
+    {
+     "name": "sampler",
+     "type": "SAMPLER",
+     "link": 21
+    },
+    {
+     "name": "sigmas",
+     "type": "SIGMAS",
+     "link": 22
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 23
+    }
+   ],
+   "outputs": [
+    {
+     "name": "output",
+     "type": "LATENT",
+     "links": [
+      24
+     ]
+    },
+    {
+     "name": "denoised_output",
+     "type": "LATENT",
+     "links": []
+    }
+   ],
+   "id": 22,
+   "order": 22,
+   "pos": [
+    3020,
+    60
+   ],
+   "size": [
+    250,
+    110
+   ],
+   "mode": 0,
+   "title": "GENERA FOTO 1"
+  },
+  {
+   "type": "VAEDecode",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "VAEDecode"
+   },
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 24
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 25
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      26
+     ]
+    }
+   ],
+   "id": 23,
+   "order": 23,
+   "pos": [
+    3020,
+    210
+   ],
+   "size": [
+    250,
+    60
+   ],
+   "mode": 0,
+   "title": "IMAGEN 1"
+  },
+  {
+   "id": 24,
+   "type": "TextEncodeQwenImage21",
+   "pos": [
+    2250,
+    440
+   ],
+   "size": [
+    410,
+    330
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 27
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "localized_name": "image_1",
+     "name": "images.image_1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 28
+    },
+    {
+     "localized_name": "image_2",
+     "name": "images.image_2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "shape": 7,
+     "type": "VAE",
+     "link": 29
+    },
+    {
+     "localized_name": "prompt",
+     "name": "prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "prompt"
+     },
+     "link": 30
+    },
+    {
+     "localized_name": "negative_prompt",
+     "name": "negative_prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "negative_prompt"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "resolution",
+     "name": "resolution",
+     "type": "INT",
+     "widget": {
+      "name": "resolution"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      32
+     ]
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      33
+     ]
+    },
+    {
+     "localized_name": "latent",
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      38
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImage21"
+   },
+   "widgets_values": [
+    "",
+    "",
+    1280
+   ],
+   "widgets_values_named": {
+    "prompt": "",
+    "negative_prompt": "",
+    "resolution": 1280
+   },
+   "title": "FOTO 2 · EDITA TU FOTO"
+  },
+  {
+   "type": "CFGGuider",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "CFGGuider"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 31
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 32
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 33
+    }
+   ],
+   "outputs": [
+    {
+     "name": "GUIDER",
+     "type": "GUIDER",
+     "links": [
+      35
+     ]
+    }
+   ],
+   "widgets_values": [
+    1.0
+   ],
+   "widgets_values_named": {
+    "cfg": 1.0
+   },
+   "id": 25,
+   "order": 25,
+   "pos": [
+    2700,
+    440
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "mode": 0,
+   "title": "GUÍA 2 (cfg 1)"
+  },
+  {
+   "type": "RandomNoise",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "RandomNoise"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "NOISE",
+     "type": "NOISE",
+     "links": [
+      34
+     ]
+    }
+   ],
+   "widgets_values": [
+    7202,
+    "randomize"
+   ],
+   "widgets_values_named": {
+    "noise_seed": 7202,
+    "control_after_generate": "randomize"
+   },
+   "id": 26,
+   "order": 26,
+   "pos": [
+    2700,
+    580
+   ],
+   "size": [
+    280,
+    110
+   ],
+   "mode": 0,
+   "title": "SEMILLA FOTO 2 · randomize = rehacer · fixed = conservar"
+  },
+  {
+   "type": "SamplerCustomAdvanced",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "SamplerCustomAdvanced"
+   },
+   "inputs": [
+    {
+     "name": "noise",
+     "type": "NOISE",
+     "link": 34
+    },
+    {
+     "name": "guider",
+     "type": "GUIDER",
+     "link": 35
+    },
+    {
+     "name": "sampler",
+     "type": "SAMPLER",
+     "link": 36
+    },
+    {
+     "name": "sigmas",
+     "type": "SIGMAS",
+     "link": 37
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 38
+    }
+   ],
+   "outputs": [
+    {
+     "name": "output",
+     "type": "LATENT",
+     "links": [
+      39
+     ]
+    },
+    {
+     "name": "denoised_output",
+     "type": "LATENT",
+     "links": []
+    }
+   ],
+   "id": 27,
+   "order": 27,
+   "pos": [
+    3020,
+    440
+   ],
+   "size": [
+    250,
+    110
+   ],
+   "mode": 0,
+   "title": "GENERA FOTO 2"
+  },
+  {
+   "type": "VAEDecode",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "VAEDecode"
+   },
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 39
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 40
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      41
+     ]
+    }
+   ],
+   "id": 28,
+   "order": 28,
+   "pos": [
+    3020,
+    590
+   ],
+   "size": [
+    250,
+    60
+   ],
+   "mode": 0,
+   "title": "IMAGEN 2"
+  },
+  {
+   "id": 29,
+   "type": "TextEncodeQwenImage21",
+   "pos": [
+    2250,
+    820
+   ],
+   "size": [
+    410,
+    330
+   ],
+   "flags": {},
+   "order": 29,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 42
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "localized_name": "image_1",
+     "name": "images.image_1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 43
+    },
+    {
+     "localized_name": "image_2",
+     "name": "images.image_2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "shape": 7,
+     "type": "VAE",
+     "link": 44
+    },
+    {
+     "localized_name": "prompt",
+     "name": "prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "prompt"
+     },
+     "link": 45
+    },
+    {
+     "localized_name": "negative_prompt",
+     "name": "negative_prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "negative_prompt"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "resolution",
+     "name": "resolution",
+     "type": "INT",
+     "widget": {
+      "name": "resolution"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      47
+     ]
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      48
+     ]
+    },
+    {
+     "localized_name": "latent",
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      53
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImage21"
+   },
+   "widgets_values": [
+    "",
+    "",
+    1280
+   ],
+   "widgets_values_named": {
+    "prompt": "",
+    "negative_prompt": "",
+    "resolution": 1280
+   },
+   "title": "FOTO 3 · EDITA TU FOTO"
+  },
+  {
+   "type": "CFGGuider",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "CFGGuider"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 46
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 47
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 48
+    }
+   ],
+   "outputs": [
+    {
+     "name": "GUIDER",
+     "type": "GUIDER",
+     "links": [
+      50
+     ]
+    }
+   ],
+   "widgets_values": [
+    1.0
+   ],
+   "widgets_values_named": {
+    "cfg": 1.0
+   },
+   "id": 30,
+   "order": 30,
+   "pos": [
+    2700,
+    820
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "mode": 0,
+   "title": "GUÍA 3 (cfg 1)"
+  },
+  {
+   "type": "RandomNoise",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "RandomNoise"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "NOISE",
+     "type": "NOISE",
+     "links": [
+      49
+     ]
+    }
+   ],
+   "widgets_values": [
+    7303,
+    "randomize"
+   ],
+   "widgets_values_named": {
+    "noise_seed": 7303,
+    "control_after_generate": "randomize"
+   },
+   "id": 31,
+   "order": 31,
+   "pos": [
+    2700,
+    960
+   ],
+   "size": [
+    280,
+    110
+   ],
+   "mode": 0,
+   "title": "SEMILLA FOTO 3 · randomize = rehacer · fixed = conservar"
+  },
+  {
+   "type": "SamplerCustomAdvanced",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "SamplerCustomAdvanced"
+   },
+   "inputs": [
+    {
+     "name": "noise",
+     "type": "NOISE",
+     "link": 49
+    },
+    {
+     "name": "guider",
+     "type": "GUIDER",
+     "link": 50
+    },
+    {
+     "name": "sampler",
+     "type": "SAMPLER",
+     "link": 51
+    },
+    {
+     "name": "sigmas",
+     "type": "SIGMAS",
+     "link": 52
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 53
+    }
+   ],
+   "outputs": [
+    {
+     "name": "output",
+     "type": "LATENT",
+     "links": [
+      54
+     ]
+    },
+    {
+     "name": "denoised_output",
+     "type": "LATENT",
+     "links": []
+    }
+   ],
+   "id": 32,
+   "order": 32,
+   "pos": [
+    3020,
+    820
+   ],
+   "size": [
+    250,
+    110
+   ],
+   "mode": 0,
+   "title": "GENERA FOTO 3"
+  },
+  {
+   "type": "VAEDecode",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "VAEDecode"
+   },
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 54
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 55
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      56
+     ]
+    }
+   ],
+   "id": 33,
+   "order": 33,
+   "pos": [
+    3020,
+    970
+   ],
+   "size": [
+    250,
+    60
+   ],
+   "mode": 0,
+   "title": "IMAGEN 3"
+  },
+  {
+   "id": 34,
+   "type": "TextEncodeQwenImage21",
+   "pos": [
+    2250,
+    1200
+   ],
+   "size": [
+    410,
+    330
+   ],
+   "flags": {},
+   "order": 34,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 57
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "localized_name": "image_1",
+     "name": "images.image_1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 58
+    },
+    {
+     "localized_name": "image_2",
+     "name": "images.image_2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "shape": 7,
+     "type": "VAE",
+     "link": 59
+    },
+    {
+     "localized_name": "prompt",
+     "name": "prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "prompt"
+     },
+     "link": 60
+    },
+    {
+     "localized_name": "negative_prompt",
+     "name": "negative_prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "negative_prompt"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "resolution",
+     "name": "resolution",
+     "type": "INT",
+     "widget": {
+      "name": "resolution"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      62
+     ]
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      63
+     ]
+    },
+    {
+     "localized_name": "latent",
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      68
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImage21"
+   },
+   "widgets_values": [
+    "",
+    "",
+    1280
+   ],
+   "widgets_values_named": {
+    "prompt": "",
+    "negative_prompt": "",
+    "resolution": 1280
+   },
+   "title": "FOTO 4 · EDITA TU FOTO"
+  },
+  {
+   "type": "CFGGuider",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "CFGGuider"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 61
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 62
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 63
+    }
+   ],
+   "outputs": [
+    {
+     "name": "GUIDER",
+     "type": "GUIDER",
+     "links": [
+      65
+     ]
+    }
+   ],
+   "widgets_values": [
+    1.0
+   ],
+   "widgets_values_named": {
+    "cfg": 1.0
+   },
+   "id": 35,
+   "order": 35,
+   "pos": [
+    2700,
+    1200
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "mode": 0,
+   "title": "GUÍA 4 (cfg 1)"
+  },
+  {
+   "type": "RandomNoise",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "RandomNoise"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "NOISE",
+     "type": "NOISE",
+     "links": [
+      64
+     ]
+    }
+   ],
+   "widgets_values": [
+    7404,
+    "randomize"
+   ],
+   "widgets_values_named": {
+    "noise_seed": 7404,
+    "control_after_generate": "randomize"
+   },
+   "id": 36,
+   "order": 36,
+   "pos": [
+    2700,
+    1340
+   ],
+   "size": [
+    280,
+    110
+   ],
+   "mode": 0,
+   "title": "SEMILLA FOTO 4 · randomize = rehacer · fixed = conservar"
+  },
+  {
+   "type": "SamplerCustomAdvanced",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "SamplerCustomAdvanced"
+   },
+   "inputs": [
+    {
+     "name": "noise",
+     "type": "NOISE",
+     "link": 64
+    },
+    {
+     "name": "guider",
+     "type": "GUIDER",
+     "link": 65
+    },
+    {
+     "name": "sampler",
+     "type": "SAMPLER",
+     "link": 66
+    },
+    {
+     "name": "sigmas",
+     "type": "SIGMAS",
+     "link": 67
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 68
+    }
+   ],
+   "outputs": [
+    {
+     "name": "output",
+     "type": "LATENT",
+     "links": [
+      69
+     ]
+    },
+    {
+     "name": "denoised_output",
+     "type": "LATENT",
+     "links": []
+    }
+   ],
+   "id": 37,
+   "order": 37,
+   "pos": [
+    3020,
+    1200
+   ],
+   "size": [
+    250,
+    110
+   ],
+   "mode": 0,
+   "title": "GENERA FOTO 4"
+  },
+  {
+   "type": "VAEDecode",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "VAEDecode"
+   },
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 69
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 70
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      71
+     ]
+    }
+   ],
+   "id": 38,
+   "order": 38,
+   "pos": [
+    3020,
+    1350
+   ],
+   "size": [
+    250,
+    60
+   ],
+   "mode": 0,
+   "title": "IMAGEN 4"
+  },
+  {
+   "id": 39,
+   "type": "BatchImagesNode",
+   "pos": [
+    3380,
+    60
+   ],
+   "size": [
+    200,
+    150
+   ],
+   "flags": {
+    "collapsed": false
+   },
+   "order": 39,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.42.1",
+    "Node name for S&R": "BatchImagesNode"
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "images.image0",
+     "type": "IMAGE",
+     "link": 26
+    },
+    {
+     "label": "image1",
+     "name": "images.image1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 41
+    },
+    {
+     "name": "images.image2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 56
+    },
+    {
+     "name": "images.image3",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 71
+    },
+    {
+     "name": "images.image4",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      72
+     ]
+    }
+   ],
+   "title": "JUNTA LAS 4"
+  },
+  {
+   "type": "SaveImage",
+   "flags": {},
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.0",
+    "Node name for S&R": "SaveImage"
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 72
+    }
+   ],
+   "outputs": [],
+   "widgets_values": [
+    "koncept_serie"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "koncept_serie"
+   },
+   "id": 40,
+   "order": 40,
+   "pos": [
+    3620,
+    60
+   ],
+   "size": [
+    780,
+    1180
+   ],
+   "mode": 0,
+   "title": "TUS 4 FOTOS (se guardan solas, una por archivo)"
+  }
+ ],
+ "links": [
+  [
+   1,
+   4,
+   0,
+   8,
+   1,
+   "STRING"
+  ],
+  [
+   2,
+   8,
+   0,
+   9,
+   1,
+   "STRING"
+  ],
+  [
+   3,
+   5,
+   0,
+   9,
+   2,
+   "INT"
+  ],
+  [
+   4,
+   6,
+   0,
+   9,
+   0,
+   "CLIP"
+  ],
+  [
+   5,
+   3,
+   0,
+   9,
+   4,
+   "IMAGE"
+  ],
+  [
+   6,
+   7,
+   0,
+   9,
+   10,
+   "STRING"
+  ],
+  [
+   7,
+   9,
+   0,
+   10,
+   0,
+   "STRING"
+  ],
+  [
+   8,
+   9,
+   0,
+   11,
+   0,
+   "STRING"
+  ],
+  [
+   9,
+   9,
+   0,
+   12,
+   0,
+   "STRING"
+  ],
+  [
+   10,
+   9,
+   0,
+   13,
+   0,
+   "STRING"
+  ],
+  [
+   11,
+   9,
+   0,
+   14,
+   0,
+   "STRING"
+  ],
+  [
+   12,
+   6,
+   0,
+   19,
+   0,
+   "CLIP"
+  ],
+  [
+   13,
+   3,
+   0,
+   19,
+   2,
+   "IMAGE"
+  ],
+  [
+   14,
+   16,
+   0,
+   19,
+   4,
+   "VAE"
+  ],
+  [
+   15,
+   11,
+   0,
+   19,
+   5,
+   "STRING"
+  ],
+  [
+   16,
+   15,
+   0,
+   20,
+   0,
+   "MODEL"
+  ],
+  [
+   17,
+   19,
+   0,
+   20,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   18,
+   19,
+   1,
+   20,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   19,
+   21,
+   0,
+   22,
+   0,
+   "NOISE"
+  ],
+  [
+   20,
+   20,
+   0,
+   22,
+   1,
+   "GUIDER"
+  ],
+  [
+   21,
+   18,
+   0,
+   22,
+   2,
+   "SAMPLER"
+  ],
+  [
+   22,
+   17,
+   0,
+   22,
+   3,
+   "SIGMAS"
+  ],
+  [
+   23,
+   19,
+   2,
+   22,
+   4,
+   "LATENT"
+  ],
+  [
+   24,
+   22,
+   0,
+   23,
+   0,
+   "LATENT"
+  ],
+  [
+   25,
+   16,
+   0,
+   23,
+   1,
+   "VAE"
+  ],
+  [
+   26,
+   23,
+   0,
+   39,
+   1,
+   "IMAGE"
+  ],
+  [
+   27,
+   6,
+   0,
+   24,
+   0,
+   "CLIP"
+  ],
+  [
+   28,
+   3,
+   0,
+   24,
+   2,
+   "IMAGE"
+  ],
+  [
+   29,
+   16,
+   0,
+   24,
+   4,
+   "VAE"
+  ],
+  [
+   30,
+   12,
+   0,
+   24,
+   5,
+   "STRING"
+  ],
+  [
+   31,
+   15,
+   0,
+   25,
+   0,
+   "MODEL"
+  ],
+  [
+   32,
+   24,
+   0,
+   25,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   33,
+   24,
+   1,
+   25,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   34,
+   26,
+   0,
+   27,
+   0,
+   "NOISE"
+  ],
+  [
+   35,
+   25,
+   0,
+   27,
+   1,
+   "GUIDER"
+  ],
+  [
+   36,
+   18,
+   0,
+   27,
+   2,
+   "SAMPLER"
+  ],
+  [
+   37,
+   17,
+   0,
+   27,
+   3,
+   "SIGMAS"
+  ],
+  [
+   38,
+   24,
+   2,
+   27,
+   4,
+   "LATENT"
+  ],
+  [
+   39,
+   27,
+   0,
+   28,
+   0,
+   "LATENT"
+  ],
+  [
+   40,
+   16,
+   0,
+   28,
+   1,
+   "VAE"
+  ],
+  [
+   41,
+   28,
+   0,
+   39,
+   2,
+   "IMAGE"
+  ],
+  [
+   42,
+   6,
+   0,
+   29,
+   0,
+   "CLIP"
+  ],
+  [
+   43,
+   3,
+   0,
+   29,
+   2,
+   "IMAGE"
+  ],
+  [
+   44,
+   16,
+   0,
+   29,
+   4,
+   "VAE"
+  ],
+  [
+   45,
+   13,
+   0,
+   29,
+   5,
+   "STRING"
+  ],
+  [
+   46,
+   15,
+   0,
+   30,
+   0,
+   "MODEL"
+  ],
+  [
+   47,
+   29,
+   0,
+   30,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   48,
+   29,
+   1,
+   30,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   49,
+   31,
+   0,
+   32,
+   0,
+   "NOISE"
+  ],
+  [
+   50,
+   30,
+   0,
+   32,
+   1,
+   "GUIDER"
+  ],
+  [
+   51,
+   18,
+   0,
+   32,
+   2,
+   "SAMPLER"
+  ],
+  [
+   52,
+   17,
+   0,
+   32,
+   3,
+   "SIGMAS"
+  ],
+  [
+   53,
+   29,
+   2,
+   32,
+   4,
+   "LATENT"
+  ],
+  [
+   54,
+   32,
+   0,
+   33,
+   0,
+   "LATENT"
+  ],
+  [
+   55,
+   16,
+   0,
+   33,
+   1,
+   "VAE"
+  ],
+  [
+   56,
+   33,
+   0,
+   39,
+   3,
+   "IMAGE"
+  ],
+  [
+   57,
+   6,
+   0,
+   34,
+   0,
+   "CLIP"
+  ],
+  [
+   58,
+   3,
+   0,
+   34,
+   2,
+   "IMAGE"
+  ],
+  [
+   59,
+   16,
+   0,
+   34,
+   4,
+   "VAE"
+  ],
+  [
+   60,
+   14,
+   0,
+   34,
+   5,
+   "STRING"
+  ],
+  [
+   61,
+   15,
+   0,
+   35,
+   0,
+   "MODEL"
+  ],
+  [
+   62,
+   34,
+   0,
+   35,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   63,
+   34,
+   1,
+   35,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   64,
+   36,
+   0,
+   37,
+   0,
+   "NOISE"
+  ],
+  [
+   65,
+   35,
+   0,
+   37,
+   1,
+   "GUIDER"
+  ],
+  [
+   66,
+   18,
+   0,
+   37,
+   2,
+   "SAMPLER"
+  ],
+  [
+   67,
+   17,
+   0,
+   37,
+   3,
+   "SIGMAS"
+  ],
+  [
+   68,
+   34,
+   2,
+   37,
+   4,
+   "LATENT"
+  ],
+  [
+   69,
+   37,
+   0,
+   38,
+   0,
+   "LATENT"
+  ],
+  [
+   70,
+   16,
+   0,
+   38,
+   1,
+   "VAE"
+  ],
+  [
+   71,
+   38,
+   0,
+   39,
+   4,
+   "IMAGE"
+  ],
+  [
+   72,
+   39,
+   0,
+   40,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "01 · TU FOTO Y TU DIRECCIÓN",
+   "bounding": [
+    0,
+    0,
+    580,
+    1920
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "02 · LA IA ESCRIBE LAS 4 VARIANTES",
+   "bounding": [
+    640,
+    0,
+    980,
+    1500
+   ],
+   "color": "#8A8",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "03 · GENERACIÓN (4 fotos)",
+   "bounding": [
+    1700,
+    0,
+    1590,
+    1620
+   ],
+   "color": "#a1309b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "04 · TUS 4 FOTOS",
+   "bounding": [
+    3360,
+    0,
+    1060,
+    1280
+   ],
+   "color": "#b58b2a",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.35,
+   "offset": [
+    100,
+    100
+   ]
+  },
+  "frontendVersion": "1.62.3",
+  "koncept": {
+   "workflow": "Qwen 2.1 Photo Dump",
+   "version": "1.0",
+   "author": "Koncept",
+   "catalog": "https://raw.githubusercontent.com/ikoniqbrands/koncept-catalog/main/packages.json"
+  }
+ },
+ "version": 0.4
+}
